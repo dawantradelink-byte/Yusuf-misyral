@@ -53,13 +53,35 @@ private fun bnDigits(n: Int): String =
     n.toString().map { "০১২৩৪৫৬৭৮৯"[it - '0'] }.joinToString("")
 
 private fun categoryEmoji(category: String): String = when (category) {
-    "alphabet" -> "🔤"
+    "bangla" -> "🇧🇩"
+    "arabic" -> "🕌"
+    "english" -> "🔤"
     "numbers" -> "🔢"
+    "math" -> "➕"
     "rhyme" -> "🎵"
+    "song" -> "🎤"
     "story" -> "📖"
     "science" -> "🚀"
+    "animal" -> "🐘"
+    "colors" -> "🎨"
+    "body" -> "🧒"
+    "culture" -> "🌏"
+    "hygiene" -> "🧼"
     else -> "🎬"
 }
+
+private data class FilterChip(val label: String, val categories: Set<String>)
+
+private val filterChips = listOf(
+    FilterChip("সব", emptySet()),
+    FilterChip("বাংলা", setOf("bangla")),
+    FilterChip("ইংরেজি", setOf("english")),
+    FilterChip("আরবি", setOf("arabic")),
+    FilterChip("সংখ্যা-গণিত", setOf("numbers", "math")),
+    FilterChip("ছড়া-গান", setOf("rhyme", "song", "story")),
+    FilterChip("বিজ্ঞান-প্রাণী", setOf("science", "animal", "culture")),
+    FilterChip("রং-স্বাস্থ্য", setOf("colors", "body", "hygiene"))
+)
 
 private fun mb(bytes: Long): String =
     String.format(Locale.US, "%.1f MB", bytes / (1024f * 1024f))
@@ -77,6 +99,7 @@ fun VideoLibraryScreen(
 
     var playingFile by remember { mutableStateOf<File?>(null) }
     var autoStarted by remember { mutableStateOf(false) }
+    var selectedChip by remember { mutableStateOf(0) }
 
     val exoPlayer = remember { ExoPlayer.Builder(context).build() }
     DisposableEffect(Unit) {
@@ -158,13 +181,41 @@ fun VideoLibraryScreen(
             }
         }
 
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = 4.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            filterChips.forEachIndexed { index, chip ->
+                val active = selectedChip == index
+                Surface(
+                    shape = CircleShape,
+                    color = if (active) YusufColors.HeroPurple else Color.White.copy(alpha = 0.25f),
+                    onClick = { selectedChip = index }
+                ) {
+                    Text(
+                        chip.label,
+                        style = MaterialTheme.typography.labelMedium,
+                        color = if (active) Color.White else Color.Black.copy(alpha = 0.7f),
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
+                    )
+                }
+            }
+        }
+
+        val shownVideos = run {
+            val cats = filterChips[selectedChip].categories
+            if (cats.isEmpty()) catalog.videos else catalog.videos.filter { it.category in cats }
+        }
+
         LazyColumn(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(top = 8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            items(catalog.videos, key = { it.id }) { video ->
+            items(shownVideos, key = { it.id }) { video ->
                 VideoLibraryItem(
                     video = video,
                     state = downloadStates[video.id],
