@@ -42,6 +42,8 @@ class YusufLearnViewModel(app: Application) : AndroidViewModel(app) {
     var lastQuizResult by mutableStateOf<Boolean?>(null)
         private set
 
+    private var talkCount = 0
+
     var currentStepIndex by mutableStateOf(-1)
         private set
 
@@ -198,6 +200,11 @@ class YusufLearnViewModel(app: Application) : AndroidViewModel(app) {
         repo.recordRace(score)
         val medal = score / 50
         repeat(medal) { repo.awardMedal() }
+    }
+
+    fun awardForTalk() {
+        talkCount++
+        if (talkCount % 3 == 0) repo.awardMedal()
     }
 
     fun finishBlaster(score: Int) {

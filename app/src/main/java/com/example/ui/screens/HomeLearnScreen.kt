@@ -49,7 +49,8 @@ fun HomeLearnScreen(
     onGoVideoLib: () -> Unit,
     onGoGames: () -> Unit,
     onGoSongs: () -> Unit,
-    onGoReport: () -> Unit
+    onGoReport: () -> Unit,
+    onGoTalk: () -> Unit
 ) {
     val progress by viewModel.progress.collectAsStateWithLifecycle()
     val lesson = viewModel.currentLesson
@@ -264,6 +265,14 @@ fun HomeLearnScreen(
                         onClick = onGoGallery
                     )
                 }
+                GradientActionCard(
+                    emoji = "🎤",
+                    title = "ক্যাপ্টেন ভাইবের সাথে কথা",
+                    subtitle = "মাইকে কথা বলো, হিরো উত্তর দেবে!",
+                    colors = listOf(Color(0xFFFF7043), Color(0xFFE64A19)),
+                    modifier = Modifier.fillMaxWidth(),
+                    onClick = onGoTalk
+                )
                 GradientActionCard(
                     emoji = "📺",
                     title = "ভিডিও লাইব্রেরি",

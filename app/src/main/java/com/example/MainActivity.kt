@@ -43,12 +43,13 @@ import com.example.ui.screens.MediaGalleryScreen
 import com.example.ui.screens.ProgressReportScreen
 import com.example.ui.screens.QuizSkinsScreen
 import com.example.ui.screens.SongsRhymesScreen
+import com.example.ui.screens.TalkToHeroScreen
 import com.example.ui.screens.VideoLibraryScreen
 import com.example.ui.screens.WebBlasterArcadeScreen
 import com.example.ui.theme.AnimatedGlassBackdrop
 import com.example.ui.theme.YusufTheme
 
-enum class AppScreen { HOME, QUIZ, PATH, GALLERY, VIDEOLIB, GAMES, RACING, BLASTER, SONGS, REPORT }
+enum class AppScreen { HOME, QUIZ, PATH, GALLERY, VIDEOLIB, GAMES, RACING, BLASTER, SONGS, REPORT, TALK }
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -98,7 +99,8 @@ fun YusufApp() {
                         onGoVideoLib = { screen = AppScreen.VIDEOLIB },
                         onGoGames = { screen = AppScreen.GAMES },
                         onGoSongs = { screen = AppScreen.SONGS },
-                        onGoReport = { screen = AppScreen.REPORT }
+                        onGoReport = { screen = AppScreen.REPORT },
+                        onGoTalk = { screen = AppScreen.TALK }
                     )
                     AppScreen.QUIZ -> QuizSkinsScreen(viewModel)
                     AppScreen.PATH -> LessonPathScreen(
@@ -133,6 +135,10 @@ fun YusufApp() {
                         onBack = { screen = AppScreen.HOME }
                     )
                     AppScreen.REPORT -> ProgressReportScreen(
+                        viewModel = viewModel,
+                        onBack = { screen = AppScreen.HOME }
+                    )
+                    AppScreen.TALK -> TalkToHeroScreen(
                         viewModel = viewModel,
                         onBack = { screen = AppScreen.HOME }
                     )
