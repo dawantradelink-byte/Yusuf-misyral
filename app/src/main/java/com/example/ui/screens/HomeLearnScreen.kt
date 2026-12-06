@@ -46,6 +46,7 @@ fun HomeLearnScreen(
     onGoQuiz: () -> Unit,
     onGoPath: () -> Unit,
     onGoGallery: () -> Unit,
+    onGoVideoLib: () -> Unit,
     onGoGames: () -> Unit,
     onGoSongs: () -> Unit,
     onGoReport: () -> Unit
@@ -263,6 +264,14 @@ fun HomeLearnScreen(
                         onClick = onGoGallery
                     )
                 }
+                GradientActionCard(
+                    emoji = "📺",
+                    title = "ভিডিও লাইব্রেরি",
+                    subtitle = "ছড়া-কবিতা অটো-নামবে (অফলাইন)",
+                    colors = listOf(Color(0xFFAB47BC), Color(0xFF7B1FA2)),
+                    modifier = Modifier.fillMaxWidth(),
+                    onClick = onGoVideoLib
+                )
             }
 
             Surface(

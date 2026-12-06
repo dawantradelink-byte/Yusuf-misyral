@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "updatedAt": "2025-12-06",
+  "videos": [
+    {
+      "id": "alphabet_song",
+      "titleBn": "বর্ণমালা গান (A-Z)",
+      "titleEn": "Alphabet Song (A-Z)",
+      "category": "alphabet",
+      "file": "alphabet_song.webm",
+      "license": "CC BY 3.0",
+      "artist": "Comanche Nation Language Department",
+      "page": "https://commons.wikimedia.org/wiki/File:Alphabet_(Short_Version).webm",
+      "bytes": 2569218,
+      "url": "https://raw.githubusercontent.com/dawantradelink-byte/Yusuf-misyral/main/video_library/alphabet_song.webm"
+    },
+    {
+      "id": "counting_numbers",
+      "titleBn": "গুনতে শেখি (১-১০)",
+      "titleEn": "Counting Numbers",
+      "category": "numbers",
+      "file": "counting_numbers.webm",
+      "license": "CC BY 3.0",
+      "artist": "Comanche Nation Language Department",
+      "page": "https://commons.wikimedia.org/wiki/File:I_Can_Learn_Comanche-_Numbers.webm",
+      "bytes": 4418510,
+      "url": "https://raw.githubusercontent.com/dawantradelink-byte/Yusuf-misyral/main/video_library/counting_numbers.webm"
+    },
+    {
+      "id": "itsy_bitsy_spider",
+      "titleBn": "ইটসি বিটসি স্পাইডার ছড়া",
+      "titleEn": "Itsy Bitsy Spider Rhyme",
+      "category": "rhyme",
+      "file": "itsy_bitsy_spider.webm",
+      "license": "CC BY 3.0",
+      "artist": "Anaheim Libraries",
+      "page": "https://commons.wikimedia.org/wiki/File:Itsy_Bitsy_Spiter_-_English.webm",
+      "bytes": 5175071,
+      "url": "https://raw.githubusercontent.com/dawantradelink-byte/Yusuf-misyral/main/video_library/itsy_bitsy_spider.webm"
+    },
+    {
+      "id": "insey_winsey_spider",
+      "titleBn": "ইনসি উইনসি স্পাইডার গান",
+      "titleEn": "Insey Winsey Spider Song",
+      "category": "rhyme",
+      "file": "insey_winsey_spider.webm",
+      "license": "CC BY-SA 4.0",
+      "artist": "Mvolz",
+      "page": "https://commons.wikimedia.org/wiki/File:Insey_winsey_spider_song_video.webm",
+      "bytes": 16194024,
+      "url": "https://raw.githubusercontent.com/dawantradelink-byte/Yusuf-misyral/main/video_library/insey_winsey_spider.webm"
+    },
+    {
+      "id": "trit_trot_boston",
+      "titleBn": "ট্রিট ট্রট টু বস্টন ছড়া",
+      "titleEn": "Trit Trot to Boston",
+      "category": "rhyme",
+      "file": "trit_trot_boston.webm",
+      "license": "CC BY-SA 4.0",
+      "artist": "Mvolz",
+      "page": "https://commons.wikimedia.org/wiki/File:Trit_trot_to_boston.webm",
+      "bytes": 16535594,
+      "url": "https://raw.githubusercontent.com/dawantradelink-byte/Yusuf-misyral/main/video_library/trit_trot_boston.webm"
+    },
+    {
+      "id": "sleepy_nora",
+      "titleBn": "স্লিপি নোরা ছড়া",
+      "titleEn": "Sleepy Nora Rhyme",
+      "category": "rhyme",
+      "file": "sleepy_nora.webm",
+      "license": "CC BY-SA 4.0",
+      "artist": "Mvolz",
+      "page": "https://commons.wikimedia.org/wiki/File:What_do_we_do_with_a_sleepy_Nora.webm",
+      "bytes": 19138451,
+      "url": "https://raw.githubusercontent.com/dawantradelink-byte/Yusuf-misyral/main/video_library/sleepy_nora.webm"
+    },
+    {
+      "id": "boy_and_dragon",
+      "titleBn": "ছেলে আর ড্রাগনের গল্প",
+      "titleEn": "A Boy and His Dragon",
+      "category": "story",
+      "file": "boy_and_dragon.webm",
+      "license": "CC BY-SA 2.0",
+      "artist": "-applepie- on Scratch",
+      "page": "https://commons.wikimedia.org/wiki/File:A_Boy_and_His_Dragon.webm",
+      "bytes": 779530,
+      "url": "https://raw.githubusercontent.com/dawantradelink-byte/Yusuf-misyral/main/video_library/boy_and_dragon.webm"
+    },
+    {
+      "id": "snowball_fight",
+      "titleBn": "বরফ খেলা (কার্টুন)",
+      "titleEn": "Snowball Fight (Cartoon)",
+      "category": "story",
+      "file": "snowball_fight.webm",
+      "license": "CC BY-SA 2.0",
+      "artist": "turkey3 on Scratch",
+      "page": "https://commons.wikimedia.org/wiki/File:Snowball_Fight.webm",
+      "bytes": 1763499,
+      "url": "https://raw.githubusercontent.com/dawantradelink-byte/Yusuf-misyral/main/video_library/snowball_fight.webm"
+    },
+    {
+      "id": "planet_earth",
+      "titleBn": "পৃথিবী গ্রহ",
+      "titleEn": "Planet Earth",
+      "category": "science",
+      "file": "planet_earth.webm",
+      "license": "CC BY-SA 4.0",
+      "artist": "Muqeemkhan",
+      "page": "https://commons.wikimedia.org/wiki/File:Planet_Earth_by_Muqeem_Khan.webm",
+      "bytes": 3525408,
+      "url": "https://raw.githubusercontent.com/dawantradelink-byte/Yusuf-misyral/main/video_library/planet_earth.webm"
+    }
+  ]
+}

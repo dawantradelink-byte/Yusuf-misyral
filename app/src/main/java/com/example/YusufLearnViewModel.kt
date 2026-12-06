@@ -13,6 +13,7 @@ import com.example.data.AssetLanguage
 import com.example.data.LearningRepository
 import com.example.data.LocalAssetPackManager
 import com.example.data.SkinCatalog
+import com.example.data.VideoLibraryManager
 import com.example.ai.KidPath
 import com.example.ui.components.HeroSuperpower
 import kotlinx.coroutines.launch
@@ -24,6 +25,7 @@ class YusufLearnViewModel(app: Application) : AndroidViewModel(app) {
     private val brain = SelfEvolvingTeacherBrain()
     val pack = LocalAssetPackManager(app)
     val voice = VoiceAndMusicEngine(app)
+    val videoLibrary = VideoLibraryManager(app, pack)
 
     val progress = repo.state
 
@@ -45,6 +47,7 @@ class YusufLearnViewModel(app: Application) : AndroidViewModel(app) {
 
     init {
         pack.ensureRoot()
+        videoLibrary.initialize()
     }
 
     fun toggleLanguage() {
