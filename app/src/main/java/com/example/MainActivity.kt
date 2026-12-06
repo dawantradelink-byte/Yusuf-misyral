@@ -31,6 +31,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -41,6 +42,7 @@ import com.example.ui.screens.ProgressReportScreen
 import com.example.ui.screens.QuizSkinsScreen
 import com.example.ui.screens.SongsRhymesScreen
 import com.example.ui.screens.WebBlasterArcadeScreen
+import com.example.ui.theme.AnimatedGlassBackdrop
 import com.example.ui.theme.YusufTheme
 
 enum class AppScreen { HOME, QUIZ, GAMES, RACING, BLASTER, SONGS, REPORT }
@@ -53,9 +55,11 @@ class MainActivity : ComponentActivity() {
             YusufTheme {
                 Surface(
                     modifier = Modifier.fillMaxSize(),
-                    color = MaterialTheme.colorScheme.background
+                    color = Color.Transparent
                 ) {
-                    YusufApp()
+                    AnimatedGlassBackdrop {
+                        YusufApp()
+                    }
                 }
             }
         }
@@ -68,7 +72,7 @@ fun YusufApp() {
     var screen by remember { mutableStateOf(AppScreen.HOME) }
     val progress by viewModel.progress.collectAsStateWithLifecycle()
 
-    Scaffold { padding ->
+    Scaffold(containerColor = Color.Transparent) { padding ->
         Box(
             modifier = Modifier
                 .fillMaxSize()
@@ -125,6 +129,7 @@ fun YusufApp() {
         }
     }
 }
+
 
 @Composable
 fun GamesMenuScreen(

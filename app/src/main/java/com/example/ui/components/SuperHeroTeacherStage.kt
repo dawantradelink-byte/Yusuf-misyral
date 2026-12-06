@@ -204,6 +204,7 @@ fun PlayfulHeroCanvas(
         drawLeg(cx, cx + w * 0.10f, h * 0.72f, w, h, bodyDark, cape)
 
         drawTorso(cx, h, w, body, bodyDark, bodyLight, accent)
+        drawRimLights(cx, h, w, bodyLight)
         drawArm(cx, h, w, body, bodyLight, cape, angle = armLeftAngle, left = true)
         drawArm(cx, h, w, body, bodyLight, cape, angle = armRightAngle, left = false)
 
@@ -229,16 +230,48 @@ private fun DrawScope.drawGroundShadow(cx: Float, h: Float, hover: Float) {
 }
 
 private fun DrawScope.drawAura(cx: Float, h: Float, body: Color, wave: Float) {
+    val w = size.width
+    val bloom = 0.22f + 0.08f * sin(wave)
     drawCircle(
         brush = Brush.radialGradient(
-            colors = listOf(
-                body.copy(alpha = 0.28f + 0.08f * sin(wave)),
-                Color.Transparent
-            ),
+            colors = listOf(body.copy(alpha = bloom * 0.5f), Color.Transparent),
             center = Offset(cx, h * 0.48f)
         ),
-        radius = size.width * 0.55f,
+        radius = w * 0.62f,
         center = Offset(cx, h * 0.48f)
+    )
+    drawCircle(
+        brush = Brush.radialGradient(
+            colors = listOf(body.copy(alpha = bloom), Color.Transparent),
+            center = Offset(cx, h * 0.48f)
+        ),
+        radius = w * 0.46f,
+        center = Offset(cx, h * 0.48f)
+    )
+    drawCircle(
+        brush = Brush.radialGradient(
+            colors = listOf(Color.White.copy(alpha = 0.18f), Color.Transparent),
+            center = Offset(cx, h * 0.48f)
+        ),
+        radius = w * 0.30f,
+        center = Offset(cx, h * 0.48f)
+    )
+}
+
+private fun DrawScope.drawRimLights(cx: Float, h: Float, w: Float, bodyLight: Color) {
+    drawArc(
+        brush = Brush.sweepGradient(
+            0f to Color.Transparent,
+            0.4f to bodyLight.copy(alpha = 0.85f),
+            0.75f to Color.Transparent,
+            1f to Color.Transparent
+        ),
+        startAngle = 120f,
+        sweepAngle = 200f,
+        useCenter = false,
+        topLeft = Offset(cx - w * 0.155f, h * 0.40f),
+        size = Size(w * 0.31f, h * 0.33f),
+        style = Stroke(width = 5f, cap = StrokeCap.Round)
     )
 }
 
@@ -348,6 +381,14 @@ private fun DrawScope.drawHead(
             ),
             radius = headR,
             center = Offset(cx, headY)
+        )
+        drawCircle(
+            brush = Brush.radialGradient(
+                colors = listOf(Color.White.copy(alpha = 0.5f), Color.Transparent),
+                center = Offset(cx - headR * 0.35f, headY - headR * 0.45f)
+            ),
+            radius = headR * 0.55f,
+            center = Offset(cx - headR * 0.35f, headY - headR * 0.45f)
         )
 
         val hair = Path().apply {

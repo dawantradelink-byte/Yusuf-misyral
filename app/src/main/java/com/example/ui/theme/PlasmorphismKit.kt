@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -101,14 +102,39 @@ fun ChunkyButton(
     colors: List<Color>,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
+    rainbow: Boolean = false,
     onClick: () -> Unit
 ) {
     val interaction = remember { MutableInteractionSource() }
     val isPressed by interaction.collectIsPressedAsState()
     val scale by animateFloatAsState(
-        targetValue = if (isPressed) 0.93f else 1f,
-        animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy),
+        targetValue = if (isPressed) 0.90f else 1f,
+        animationSpec = spring(
+            dampingRatio = 0.32f,
+            stiffness = 620f
+        ),
         label = "chunkyPress"
+    )
+    val hueShift by rememberInfiniteTransition(label = "hue").animateFloat(
+        initialValue = 0f,
+        targetValue = 360f,
+        animationSpec = infiniteRepeatable(tween(5000), RepeatMode.Restart),
+        label = "hueShift"
+    )
+    val activeColors = if (rainbow) {
+        listOf(
+            Color.hsv(hueShift, 0.75f, 1f),
+            Color.hsv((hueShift + 60f) % 360f, 0.75f, 1f),
+            Color.hsv((hueShift + 120f) % 360f, 0.75f, 1f)
+        )
+    } else {
+        colors
+    }
+    val sweep by rememberInfiniteTransition(label = "sweep").animateFloat(
+        initialValue = -0.4f,
+        targetValue = 1.4f,
+        animationSpec = infiniteRepeatable(tween(2200), RepeatMode.Restart),
+        label = "glossSweep"
     )
     val alpha = if (enabled) 1f else 0.5f
 
@@ -120,21 +146,33 @@ fun ChunkyButton(
                 this.alpha = alpha
             }
             .drawBehind {
-                val last = colors.last()
+                val last = activeColors.last()
                 val shadowColor = Color(
-                    red = last.red * 0.6f,
-                    green = last.green * 0.6f,
-                    blue = last.blue * 0.6f
+                    red = last.red * 0.55f,
+                    green = last.green * 0.55f,
+                    blue = last.blue * 0.55f
                 )
                 drawRoundRect(
                     color = shadowColor,
-                    topLeft = Offset(0f, 7f),
+                    topLeft = Offset(0f, 8f),
                     size = size,
                     cornerRadius = CornerRadius(26f)
                 )
                 drawRoundRect(
-                    brush = Brush.verticalGradient(colors),
-                    size = size.copy(height = size.height - 7f),
+                    brush = Brush.verticalGradient(activeColors),
+                    size = size.copy(height = size.height - 8f),
+                    cornerRadius = CornerRadius(26f)
+                )
+                drawRoundRect(
+                    brush = Brush.linearGradient(
+                        0.0f to Color.Transparent,
+                        0.5f to Color.White.copy(alpha = 0.35f),
+                        1.0f to Color.Transparent,
+                        start = Offset(size.width * sweep, 0f),
+                        end = Offset(size.width * (sweep + 0.35f), size.height)
+                    ),
+                    topLeft = Offset.Zero,
+                    size = size.copy(height = size.height - 8f),
                     cornerRadius = CornerRadius(26f)
                 )
             }
@@ -155,6 +193,77 @@ fun ChunkyButton(
         )
     }
 }
+
+fun Modifier.liquidGlass(corner: Dp = 28.dp): Modifier = composed {
+    this
+        .clip(RoundedCornerShape(corner))
+        .background(
+            Brush.linearGradient(
+                listOf(
+                    Color.White.copy(alpha = 0.62f),
+                    Color.White.copy(alpha = 0.28f),
+                    Color.White.copy(alpha = 0.50f)
+                )
+            )
+        )
+        .border(
+            width = 1.dp,
+            brush = Brush.linearGradient(
+                listOf(
+                    Color.White.copy(alpha = 0.95f),
+                    Color.White.copy(alpha = 0.25f),
+                    Color.White.copy(alpha = 0.7f)
+                )
+            ),
+            shape = RoundedCornerShape(corner)
+        )
+        .drawBehind {
+            drawRoundRect(
+                brush = Brush.verticalGradient(
+                    colors = listOf(Color.White.copy(alpha = 0.45f), Color.Transparent),
+                    startY = 0f,
+                    endY = size.height * 0.45f
+                ),
+                size = size.copy(height = size.height * 0.45f),
+                cornerRadius = CornerRadius(corner.toPx())
+            )
+        }
+}
+
+@Composable
+fun AnimatedGlassBackdrop(content: @Composable () -> Unit) {
+    val transition = rememberInfiniteTransition(label = "backdrop")
+    val shift by transition.animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(tween(9000), RepeatMode.Reverse),
+        label = "bgShift"
+    )
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(
+                Brush.linearGradient(
+                    0f to lerpC(Color(0xFFF6F3FF), Color(0xFFEDE7FF), shift),
+                    0.5f to lerpC(Color(0xFFFFF0F6), Color(0xFFE8F7FF), shift),
+                    1f to lerpC(Color(0xFFE8F9FF), Color(0xFFF3E8FF), shift)
+                )
+            )
+    ) {
+        FloatingOrb(140.dp, YusufColors.SkyCyan.copy(alpha = 0.35f), Modifier.align(Alignment.TopEnd).padding(top = 60.dp))
+        FloatingOrb(110.dp, YusufColors.CandyPink.copy(alpha = 0.3f), Modifier.align(Alignment.CenterStart).padding(start = 10.dp))
+        FloatingOrb(160.dp, YusufColors.HeroPurple.copy(alpha = 0.25f), Modifier.align(Alignment.BottomEnd).padding(bottom = 120.dp))
+        FloatingOrb(90.dp, YusufColors.Sunshine.copy(alpha = 0.4f), Modifier.align(Alignment.BottomStart).padding(start = 30.dp, bottom = 60.dp))
+        content()
+    }
+}
+
+private fun lerpC(a: Color, b: Color, t: Float): Color = Color(
+    red = a.red + (b.red - a.red) * t,
+    green = a.green + (b.green - a.green) * t,
+    blue = a.blue + (b.blue - a.blue) * t,
+    alpha = 1f
+)
 
 @Composable
 fun GradientActionCard(

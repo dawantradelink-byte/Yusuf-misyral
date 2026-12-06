@@ -5,7 +5,9 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
     <application
-        android:label="Yusuf Learning App"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="Vibe Learning"
         android:supportsRtl="true"
         android:theme="@style/Theme.YusufLearningApp">
 

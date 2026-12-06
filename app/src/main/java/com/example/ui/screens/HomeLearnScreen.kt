@@ -33,6 +33,7 @@ import com.example.ui.components.PlayfulHeroCanvas
 import com.example.ui.theme.CareMeter
 import com.example.ui.theme.ChunkyButton
 import com.example.ui.theme.GradientActionCard
+import com.example.ui.theme.liquidGlass
 import com.example.ui.theme.StatChip
 import com.example.ui.theme.YusufColors
 
@@ -110,8 +111,8 @@ fun HomeLearnScreen(
         ) {
             Surface(
                 shape = RoundedCornerShape(32.dp),
-                color = MaterialTheme.colorScheme.surface,
-                shadowElevation = 4.dp
+                color = Color.Transparent,
+                modifier = Modifier.liquidGlass(32.dp)
             ) {
                 Column(Modifier.padding(18.dp)) {
                     if (lesson == null) {
@@ -139,6 +140,7 @@ fun HomeLearnScreen(
                             emoji = "🚀",
                             colors = listOf(YusufColors.CandyPink, YusufColors.SunsetOrange),
                             modifier = Modifier.fillMaxWidth(),
+                            rainbow = true,
                             onClick = { viewModel.startLesson() }
                         )
                     } else {
@@ -232,8 +234,8 @@ fun HomeLearnScreen(
 
             Surface(
                 shape = RoundedCornerShape(28.dp),
-                color = MaterialTheme.colorScheme.surface,
-                shadowElevation = 3.dp
+                color = Color.Transparent,
+                modifier = Modifier.liquidGlass(28.dp)
             ) {
                 Column(Modifier.padding(18.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
