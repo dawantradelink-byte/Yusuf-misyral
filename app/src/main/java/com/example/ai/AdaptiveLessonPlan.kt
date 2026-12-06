@@ -5,6 +5,7 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class AdaptiveLessonPlan(
     val lessonId: String,
+    val stepIndex: Int = -1,
     val language: String,
     val targetItem: String,
     val explanation: String,
@@ -29,5 +30,6 @@ data class ProgressState(
     val totalLessons: Int = 0,
     val totalQuizCorrect: Int = 0,
     val bestRaceScore: Int = 0,
-    val bestBlasterScore: Int = 0
+    val bestBlasterScore: Int = 0,
+    val pathProgress: Int = 0
 )

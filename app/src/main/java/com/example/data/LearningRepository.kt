@@ -5,6 +5,7 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import com.example.ai.KidPath
 import com.example.ai.ProgressState
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -91,6 +92,12 @@ class LearningRepository private constructor(private val context: Context) {
 
     fun equipSkin(skinId: String) = update { s ->
         if (skinId in s.unlockedSkins) s.copy(activeSkin = skinId) else s
+    }
+
+    fun completePathStep(stepIndex: Int) = update { s ->
+        if (stepIndex == s.pathProgress) {
+            s.copy(pathProgress = (s.pathProgress + 1).coerceAtMost(KidPath.totalSteps))
+        } else s
     }
 
     fun recordRace(score: Int) = update { s ->

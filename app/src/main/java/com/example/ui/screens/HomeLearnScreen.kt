@@ -37,10 +37,15 @@ import com.example.ui.theme.liquidGlass
 import com.example.ui.theme.StatChip
 import com.example.ui.theme.YusufColors
 
+private fun bnDigits(n: Int): String =
+    n.toString().map { "০১২৩৪৫৬৭৮৯"[it - '0'] }.joinToString("")
+
 @Composable
 fun HomeLearnScreen(
     viewModel: YusufLearnViewModel,
     onGoQuiz: () -> Unit,
+    onGoPath: () -> Unit,
+    onGoGallery: () -> Unit,
     onGoGames: () -> Unit,
     onGoSongs: () -> Unit,
     onGoReport: () -> Unit
@@ -115,6 +120,13 @@ fun HomeLearnScreen(
                 modifier = Modifier.liquidGlass(32.dp)
             ) {
                 Column(Modifier.padding(18.dp)) {
+                    if (lesson != null && viewModel.currentStepIndex >= 0) {
+                        Text(
+                            "🪜 ধাপ ${bnDigits(viewModel.currentStepIndex + 1)}",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = YusufColors.Sunshine
+                        )
+                    }
                     if (lesson == null) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             PlayfulHeroCanvas(
@@ -136,12 +148,15 @@ fun HomeLearnScreen(
                         }
                         Spacer(Modifier.height(12.dp))
                         ChunkyButton(
-                            text = "পাঠ শুরু করো!",
+                            text = "পরের ধাপ শুরু করো!",
                             emoji = "🚀",
                             colors = listOf(YusufColors.CandyPink, YusufColors.SunsetOrange),
                             modifier = Modifier.fillMaxWidth(),
                             rainbow = true,
-                            onClick = { viewModel.startLesson() }
+                            onClick = {
+                                viewModel.startNextPathLesson()
+                                onGoPath()
+                            }
                         )
                     } else {
                         Text("🎯 আজকের পাঠ", style = MaterialTheme.typography.labelLarge)
@@ -228,6 +243,24 @@ fun HomeLearnScreen(
                         colors = listOf(YusufColors.SunsetOrange, Color(0xFFE67E22)),
                         modifier = Modifier.weight(1f),
                         onClick = onGoReport
+                    )
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    GradientActionCard(
+                        emoji = "🪜",
+                        title = "ধাপে ধাপে",
+                        subtitle = "পাঠের ম্যাপ",
+                        colors = listOf(YusufColors.MintGreen, Color(0xFF2BB673)),
+                        modifier = Modifier.weight(1f),
+                        onClick = onGoPath
+                    )
+                    GradientActionCard(
+                        emoji = "🖼️",
+                        title = "গ্যালারি",
+                        subtitle = "ভিডিও ও গান",
+                        colors = listOf(YusufColors.SkyCyan, Color(0xFF2196C9)),
+                        modifier = Modifier.weight(1f),
+                        onClick = onGoGallery
                     )
                 }
             }

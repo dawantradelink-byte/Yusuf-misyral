@@ -38,6 +38,8 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.ui.components.SuperHeroTeacherStage
 import com.example.ui.screens.GamesArcadeScreen
 import com.example.ui.screens.HomeLearnScreen
+import com.example.ui.screens.LessonPathScreen
+import com.example.ui.screens.MediaGalleryScreen
 import com.example.ui.screens.ProgressReportScreen
 import com.example.ui.screens.QuizSkinsScreen
 import com.example.ui.screens.SongsRhymesScreen
@@ -45,7 +47,7 @@ import com.example.ui.screens.WebBlasterArcadeScreen
 import com.example.ui.theme.AnimatedGlassBackdrop
 import com.example.ui.theme.YusufTheme
 
-enum class AppScreen { HOME, QUIZ, GAMES, RACING, BLASTER, SONGS, REPORT }
+enum class AppScreen { HOME, QUIZ, PATH, GALLERY, GAMES, RACING, BLASTER, SONGS, REPORT }
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -90,11 +92,23 @@ fun YusufApp() {
                     AppScreen.HOME -> HomeLearnScreen(
                         viewModel = viewModel,
                         onGoQuiz = { screen = AppScreen.QUIZ },
+                        onGoPath = { screen = AppScreen.PATH },
+                        onGoGallery = { screen = AppScreen.GALLERY },
                         onGoGames = { screen = AppScreen.GAMES },
                         onGoSongs = { screen = AppScreen.SONGS },
                         onGoReport = { screen = AppScreen.REPORT }
                     )
                     AppScreen.QUIZ -> QuizSkinsScreen(viewModel)
+                    AppScreen.PATH -> LessonPathScreen(
+                        viewModel = viewModel,
+                        onStartLesson = { screen = AppScreen.HOME },
+                        onFreePractice = { screen = AppScreen.HOME },
+                        onBack = { screen = AppScreen.HOME }
+                    )
+                    AppScreen.GALLERY -> MediaGalleryScreen(
+                        viewModel = viewModel,
+                        onBack = { screen = AppScreen.HOME }
+                    )
                     AppScreen.GAMES -> GamesMenuScreen(
                         onRacing = { screen = AppScreen.RACING },
                         onBlaster = { screen = AppScreen.BLASTER },

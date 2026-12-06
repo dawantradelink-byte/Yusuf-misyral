@@ -1,6 +1,7 @@
 package com.example.data
 
 import android.content.Context
+import android.net.Uri
 import java.io.File
 
 enum class AssetLanguage(val dirName: String) {
@@ -111,7 +112,7 @@ class LocalAssetPackManager(context: Context) {
         val praiseEnUs = validFiles(
             pathOf(AssetLanguage.ENGLISH, AssetCategory.PRAISE), AUDIO_EXTENSIONS, issues
         )
-        val videos = validFiles(AssetCategory.POEM_VIDEOS.dirName, setOf("mp4"), issues)
+        val videos = validFiles(AssetCategory.POEM_VIDEOS.dirName, VIDEO_EXTENSIONS, issues)
 
         val heroes = models.filter { it.name.startsWith("hero_default", ignoreCase = true) }
         if (heroes.isEmpty()) {
@@ -196,9 +197,54 @@ class LocalAssetPackManager(context: Context) {
     fun poemVideos(): List<File> {
         val dir = File(root, AssetCategory.POEM_VIDEOS.dirName)
         return dir.listFiles()
-            ?.filter { it.isFile && it.extension.lowercase() == "mp4" }
+            ?.filter { it.isFile && it.extension.lowercase() in VIDEO_EXTENSIONS }
             .orEmpty()
     }
+
+    fun videosDir(): File = File(root, AssetCategory.POEM_VIDEOS.dirName).apply { mkdirs() }
+
+    data class GalleryAudio(val file: File, val language: AssetLanguage, val kind: String)
+
+    fun galleryAudio(): List<GalleryAudio> {
+        val result = mutableListOf<GalleryAudio>()
+        AssetLanguage.entries.forEach { language ->
+            File(root, pathOf(language, AssetCategory.PHONICS)).listFiles()
+                ?.filter { it.isFile && it.extension.lowercase() in AUDIO_EXTENSIONS }
+                ?.forEach { result.add(GalleryAudio(it, language, "phonics")) }
+            File(root, pathOf(language, AssetCategory.PRAISE)).listFiles()
+                ?.filter { it.isFile && it.extension.lowercase() in AUDIO_EXTENSIONS }
+                ?.forEach { result.add(GalleryAudio(it, language, "praise")) }
+        }
+        return result.sortedBy { it.file.name }
+    }
+
+    fun importMedia(context: Context, uri: Uri): File? {
+        val dir = videosDir()
+        val originalName = queryDisplayName(context, uri)
+            ?: "import_${System.currentTimeMillis()}.mp4"
+        val safeName = originalName.replace(Regex("[^A-Za-z0-9._\\- ]"), "_")
+        var dest = File(dir, safeName)
+        var counter = 1
+        while (dest.exists()) {
+            val base = dest.nameWithoutExtension
+            val ext = dest.extension.ifBlank { "mp4" }
+            dest = File(dir, "$base ($counter).$ext")
+            counter++
+        }
+        return runCatching {
+            context.contentResolver.openInputStream(uri)?.use { input ->
+                dest.outputStream().use { output -> input.copyTo(output) }
+            } ?: return null
+            dest
+        }.getOrNull()
+    }
+
+    private fun queryDisplayName(context: Context, uri: Uri): String? = runCatching {
+        context.contentResolver.query(uri, null, null, null, null)?.use { cursor ->
+            val index = cursor.getColumnIndex(android.provider.OpenableColumns.DISPLAY_NAME)
+            if (cursor.moveToFirst() && index >= 0) cursor.getString(index) else null
+        }
+    }.getOrNull()
 
     fun totalPackSizeBytes(): Long = folderSize(root)
 
@@ -238,5 +284,6 @@ class LocalAssetPackManager(context: Context) {
     companion object {
         const val PACK_ROOT = "yusuf_packs"
         val AUDIO_EXTENSIONS = setOf("mp3", "ogg")
+        val VIDEO_EXTENSIONS = setOf("mp4", "webm", "mkv")
     }
 }

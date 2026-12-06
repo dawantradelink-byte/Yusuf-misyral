@@ -13,6 +13,7 @@ import com.example.data.AssetLanguage
 import com.example.data.LearningRepository
 import com.example.data.LocalAssetPackManager
 import com.example.data.SkinCatalog
+import com.example.ai.KidPath
 import com.example.ui.components.HeroSuperpower
 import kotlinx.coroutines.launch
 import java.io.File
@@ -39,6 +40,9 @@ class YusufLearnViewModel(app: Application) : AndroidViewModel(app) {
     var lastQuizResult by mutableStateOf<Boolean?>(null)
         private set
 
+    var currentStepIndex by mutableStateOf(-1)
+        private set
+
     init {
         pack.ensureRoot()
     }
@@ -57,9 +61,37 @@ class YusufLearnViewModel(app: Application) : AndroidViewModel(app) {
             val s = progress.value
             val lesson = brain.nextLesson(s.completedTopics, s.struggledTopics, langCode())
             currentLesson = lesson
+            currentStepIndex = -1
             heroSpeech = lesson.explanation
             voice.speakWithPackFirst(lesson.phonicsTip, language)
         }
+    }
+
+    fun startStepLesson(stepIndex: Int) {
+        val s = progress.value
+        if (stepIndex > s.pathProgress) {
+            heroPower = HeroSuperpower.WEB_BLAST
+            heroSpeech = if (language == AssetLanguage.BANGLA) {
+                "এই ধাপ এখনো বন্ধ! আগের ধাপের কুইজ জিতে আয়, হিরো! 🔒"
+            } else {
+                "This step is locked! Win the quiz of the previous step first, hero! 🔒"
+            }
+            voice.speak(heroSpeech ?: "", language)
+            return
+        }
+        viewModelScope.launch {
+            heroPower = HeroSuperpower.IDLE_HOVER
+            val lesson = brain.lessonForStep(stepIndex, langCode())
+            currentLesson = lesson
+            currentStepIndex = stepIndex
+            heroSpeech = lesson.explanation
+            voice.speakWithPackFirst(lesson.phonicsTip, language)
+        }
+    }
+
+    fun startNextPathLesson() {
+        val next = progress.value.pathProgress.coerceAtMost(KidPath.totalSteps - 1)
+        startStepLesson(next)
     }
 
     fun lessonUnderstood() {
@@ -80,6 +112,8 @@ class YusufLearnViewModel(app: Application) : AndroidViewModel(app) {
             lastQuizResult = true
             repo.awardMedal()
             repo.update { s -> s.copy(struggledTopics = s.struggledTopics - lesson.lessonId) }
+            val stepDone = currentStepIndex in 0 until KidPath.totalSteps
+            if (stepDone) repo.completePathStep(currentStepIndex)
             heroPower = HeroSuperpower.CELEBRATE_FLIP
             val unlocked = SkinCatalog.skins.firstOrNull {
                 progress.value.medals >= it.requiredMedals && it.id !in progress.value.unlockedSkins
@@ -89,6 +123,20 @@ class YusufLearnViewModel(app: Application) : AndroidViewModel(app) {
                     "নতুন স্কিন আনলক হলো: ${unlocked.name}! ${lesson.rewardMedal}"
                 } else {
                     "New skin unlocked: ${unlocked.name}! ${lesson.rewardMedal}"
+                }
+            } else if (stepDone && progress.value.pathProgress <= currentStepIndex + 1) {
+                if (language == AssetLanguage.BANGLA) {
+                    if (progress.value.pathProgress >= KidPath.totalSteps) {
+                        "🎉 তুমি পুরো পাঠের পথ জিতে নিয়েছে, ইউসুফ! তুমি আসল সুপারহিরো!"
+                    } else {
+                        "ধাপ ${currentStepIndex + 2} খুলে গেছে! 🪜 ${lesson.rewardMedal}"
+                    }
+                } else {
+                    if (progress.value.pathProgress >= KidPath.totalSteps) {
+                        "🎉 You finished the whole lesson path, Yusuf! Real superhero!"
+                    } else {
+                        "Step ${currentStepIndex + 2} unlocked! 🪜 ${lesson.rewardMedal}"
+                    }
                 }
             } else {
                 lesson.rewardMedal

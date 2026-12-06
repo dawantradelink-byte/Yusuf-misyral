@@ -140,6 +140,22 @@ object KidCurriculum {
         items.firstOrNull { it.id !in completed } ?: items.random()
 }
 
+object KidPath {
+    val steps: List<CurriculumItem> = listOf(
+        KidCurriculum.items.first { it.id == "bn_swor_o" },
+        KidCurriculum.items.first { it.id == "bn_swor_aa" },
+        KidCurriculum.items.first { it.id == "bn_swor_i" },
+        KidCurriculum.items.first { it.id == "bn_num_1" },
+        KidCurriculum.items.first { it.id == "bn_num_2" },
+        KidCurriculum.items.first { it.id == "en_a" },
+        KidCurriculum.items.first { it.id == "en_b" },
+        KidCurriculum.items.first { it.id == "en_c" },
+        KidCurriculum.items.first { it.id == "color_red" },
+        KidCurriculum.items.first { it.id == "color_sky" }
+    )
+    val totalSteps: Int = steps.size
+}
+
 class SelfEvolvingTeacherBrain {
 
     private val json = Json { ignoreUnknownKeys = true }
@@ -197,6 +213,15 @@ class SelfEvolvingTeacherBrain {
         val item = weak.firstOrNull { weakId -> KidCurriculum.items.any { it.id == weakId } }
             ?.let { weakId -> KidCurriculum.items.first { it.id == weakId } }
             ?: KidCurriculum.nextUnfinished(done)
+        return lessonForItem(item, isBangla)
+    }
+
+    fun lessonForStep(stepIndex: Int, lang: String): AdaptiveLessonPlan {
+        val item = KidPath.steps[stepIndex.coerceIn(0, KidPath.totalSteps - 1)]
+        return lessonForItem(item, lang.startsWith("bn"))
+    }
+
+    private fun lessonForItem(item: CurriculumItem, isBangla: Boolean): AdaptiveLessonPlan {
         val praise = if (isBangla) "মেডেল পেলে ইউসুফ!" else "Medal earned, Yusuf!"
         return AdaptiveLessonPlan(
             lessonId = item.id,
