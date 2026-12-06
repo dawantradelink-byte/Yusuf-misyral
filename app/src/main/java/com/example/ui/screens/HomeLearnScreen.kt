@@ -211,6 +211,14 @@ fun HomeLearnScreen(
             }
 
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                GradientActionCard(
+                    emoji = "🎤",
+                    title = "ক্যাপ্টেন ভাইবের সাথে কথা বলো!",
+                    subtitle = "নতুন! মাইকে কথা বলো, হিরো উত্তর দেবে 🦸",
+                    colors = listOf(Color(0xFFFF7043), Color(0xFFE64A19)),
+                    modifier = Modifier.fillMaxWidth(),
+                    onClick = onGoTalk
+                )
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     GradientActionCard(
                         emoji = "❓",
@@ -265,14 +273,6 @@ fun HomeLearnScreen(
                         onClick = onGoGallery
                     )
                 }
-                GradientActionCard(
-                    emoji = "🎤",
-                    title = "ক্যাপ্টেন ভাইবের সাথে কথা",
-                    subtitle = "মাইকে কথা বলো, হিরো উত্তর দেবে!",
-                    colors = listOf(Color(0xFFFF7043), Color(0xFFE64A19)),
-                    modifier = Modifier.fillMaxWidth(),
-                    onClick = onGoTalk
-                )
                 GradientActionCard(
                     emoji = "📺",
                     title = "ভিডিও লাইব্রেরি",
